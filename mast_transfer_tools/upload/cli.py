@@ -433,18 +433,28 @@ def transfer(
     """
     from .upload import upload
 
-    if source.startswith("s3://"):
+    is_s3_uri = source.startswith("s3://")
+    is_s3_arn = source.startswith("arn:aws:s3:")
+    is_s3_access_point = is_s3_arn and ":accesspoint/" in source
+
+    if is_s3_uri or is_s3_access_point:
         from hostess.aws.s3 import Bucket
 
-        bucket_name = source.replace("s3://", "")
-        if "/" in bucket_name:
+        if is_s3_uri:
+            bucket_name = source.replace("s3://", "")
+        elif is_s3_arn:
+            bucket_name = source
+        else:
+            sys.stderr.write(f"Invalid S3 source: {source}")
+            sys.exit(1)
+
+        if "/" in bucket_name and not is_s3_access_point:
             sys.stderr.write(
                 "Do not pass a bucket name + prefix. All keys in the index "
                 "file for S3 objects must be given relative to bucket root."
             )
             sys.exit(1)
         source = Bucket(bucket_name)
-        require_bucket(source)
 
     else:
         source = Path(source)
