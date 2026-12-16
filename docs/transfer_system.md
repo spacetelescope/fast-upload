@@ -141,7 +141,7 @@ description of this schema, and `mast_transfer_tools.labels` for its implementat
 
 ### **File Indices (2.1.2)**
 
-These are simple plain-text files listing relative paths and CRC32 checksums for all 
+These are simple plain-text files listing relative paths and md5 checksums for all 
 files/objects a provider intends to transfer. The`fast-upload index` command generates
 these files. The transfer tool (2.3.2) uses these files  to determine what files to transfer. 
 It also adds intent-to-transfer information and uploads them to a delivery’s control bucket 

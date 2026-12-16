@@ -283,15 +283,20 @@ def require_valid_targets(
 
 
 def calc_checksums_with_progress(targets: list[Path | Any]) -> list[Any]:
-    from hostess.aws.utilities import crc32_base64
+    from hashlib import md5
     from rich.progress import Progress
 
+    chunk_size = 1024 * 1024  # 1MB
     checksums = []
     with Progress() as progress:
         task = progress.add_task(
             "Calculating checksums...", total=len(targets)
         )
         for t in targets:
-            checksums.append(crc32_base64(t))
+            with t.open("rb") as f:
+                hash_md5 = md5()
+                for chunk in iter(lambda: f.read(chunk_size), b""):
+                    hash_md5.update(chunk)
+                checksums.append(hash_md5.hexdigest())
             progress.update(task, advance=1)
     return checksums
