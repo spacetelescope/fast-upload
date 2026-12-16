@@ -72,7 +72,7 @@ class ClientFile:
     """Details, if any, about failure / invalidity / etc."""
 
     checksum: str | None = None
-    """CRC32 bytes, base64-encoded, for example 'yH2GHg==', if provided"""
+    """md5 bytes, base64-encoded, for example '6cd3556deb0da54bca060b4c39479839', if provided"""
 
     @property
     def can_transfer(self) -> bool:

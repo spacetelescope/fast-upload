@@ -263,10 +263,10 @@ def validate_file(
         head = bucket.head(key)
     except ClientError:
         return {"status": "failure", "message": "file not found"}
-    if checksum is not None and (cks := head.get('ChecksumCRC32')) != checksum:
+    if checksum is not None and (cks := head.get('ChecksumMD5')) != checksum:
         return {
             "status": "failure",
-            "message": f"incorrect crc32 checksum: expected "
+            "message": f"incorrect md5 checksum: expected "
                        f"{checksum}, got {cks}"
         }
     # we do not want to open the file _at all_ if no data-level validation is

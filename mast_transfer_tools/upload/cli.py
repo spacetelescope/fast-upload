@@ -653,7 +653,7 @@ def checksum(
     *, source: str, index_file: Path, output: Path = Path("index.csv")
 ) -> None:
     """
-    Add CRC32 checksums to an existing index file.
+    Add md5 checksums to an existing index file.
     """
     if source.startswith("s3://"):
         sys.stderr.write("Checksum creation from S3 is not supported.")
@@ -717,7 +717,7 @@ def index(
 ) -> None:
     """
     Create an index file suitable for use with other mast-upload commands. If
-    -c / --make-checksums is passed, also calculate CRC32 checksums for each
+    -c / --make-checksums is passed, also calculate md5 checksums for each
     indexed file. (Checksum creation is not supported for S3 objects.)
 
     If <source> is a local directory, paths in the index file will be given
